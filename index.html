@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenMAP-T1 ile Beyin MR T1 Görüntülerde Derin Öğrenme</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .course-date {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        
+        section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto;
+        }
+        
+        .schedule {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .schedule-item {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 1rem;
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .time {
+            flex: 0 0 150px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .activity {
+            flex: 1;
+        }
+        
+        .info-box {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .instructor {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .instructor-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+        
+        .instructor-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--secondary-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--light-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .schedule-item {
+                flex-direction: column;
+            }
+            
+            .time {
+                margin-bottom: 0.5rem;
+            }
+            
+            .instructor {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>OpenMAP-T1 ile Beyin MR T1 Görüntülerde Derin Öğrenme Algoritmaları Kullanarak Hacim Hesaplama</h1>
+            <p>Kurs Tarihi: <span class="course-date">09.11.2025</span></p>
+        </div>
+    </header>
+    
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">Kurs Programı</h2>
+            
+            <div class="schedule">
+                <div class="schedule-item">
+                    <div class="time">09:00 - 09:45</div>
+                    <div class="activity">Tanışma, Anaconda kurulum, programların kurulumları ve kontrolü</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">10:00 - 12:45</div>
+                    <div class="activity">Open_MAP_T1 tanıtımı ve modellerin tanıtılması</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">12:45 - 13:30</div>
+                    <div class="activity">Öğle Yemeği</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">13:30 - 14:15</div>
+                    <div class="activity">Uygulama</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">14:30 - 16:15</div>
+                    <div class="activity">Tartışma</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="general-info">
+        <div class="container">
+            <h2 class="section-title">Genel Bilgiler</h2>
+            
+            <div class="info-box">
+                <p>MR T1 görüntüleme klinikte rutin olarak yapılmaktadır. Bu çekimlerin bazıları ise volumetrik olup değişik sekanslarda yapılmaktadır. Günümüzde farklı yazılımlar kullanılarak beyinle ilgili yapıların hacimleri ölçülmektedir. Bu yazılımların bazıları otomatik bazıları ise yarı otomatiktir. OpenMAP-T1 de bu uygulamalardan birisi olup MR T1 görüntülerde otomatik segmentasyon yapar. Bu kursta otomatik olarak kullanılan ve bilimsel geçerliliği tüm dünyada kabul görmüş OpenMAP-T1 Segmentation ile derin öğrenme algoritmaları kullanılarak beyinle ilgili 280 yapının parselasyon haritaları elde edilecektir. Konu ile ilgili olanlara da gerekli programların kurulumu sağlanacaktır (github sitesinden klonlama, model dosyaları ve kod ile çalıştırma işlemi gösterilecektir).</p>
+                <p>Bunun için mricloud web adresine (https://braingps.mricloud.org/openmap-t1) girilerek önce kayıt oluşturulacaktır. Python, anaconda programları ile de MR-T1 görüntüsünün nasıl çalıştığı gösterilecektir. Buradan indirilen sonuçlar ITKSnap ile üç boyutlu görüntülenecek ve kayıt edilecektir. Kursa katılan katılımcılar, hacim sonuçlarını elde edecek ve ITKSnap ile de üç boyutlu görüntüleyebileceklerdir.</p>
+                <p>Konu ile ilgili bu sistem kullanılarak beyinle ilgili tüm hastalıklarda beyin içerisindeki yapıların hacimlerinin değişip değişmediğini göstermek için tez, yayın ve proje yapılabilir.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="instructors">
+        <div class="container">
+            <h2 class="section-title">Kurs Eğitmenleri</h2>
+            
+            <div class="instructor">
+                <div class="instructor-img">NA</div>
+                <div class="instructor-info">
+                    <h3>Prof. Dr. Niyazi Acer</h3>
+                    <p>Kurs eğitmeni ve nörogörüntüleme uzmanı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="target-audience">
+        <div class="container">
+            <h2 class="section-title">Hedef Kitle</h2>
+            
+            <div class="info-box">
+                <p>Beyin yapılarının otomatik hacimsel analizini ve 3B modellemesini gerçekleştirmek isteyen nörogörüntüleme, nöroloji, radyoloji ve sinirbilim alanlarındaki araştırmacılar, klinisyenler ve lisansüstü öğrenciler.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="certificate">
+        <div class="container">
+            <h2 class="section-title">Sertifika</h2>
+            
+            <div class="info-box">
+                <p>Katılımcılara Katılım Belgesi verilecektir.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="container">
+            <h2>Workshop'a Katılın</h2>
+            <p>Rehberli uygulama ve uzman mentorluk ile nörogörüntüleme becerilerinizi geliştirin.</p>
+            <a href="mailto:acerniyazi@gmail.com" class="cta-button">Katılmak İçin: acerniyazi@gmail.com</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 OpenMAP-T1 Kursu - Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+</body>
+</html>
